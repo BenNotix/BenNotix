@@ -60,10 +60,6 @@ export function sheet({ width, height, theme, label, radius = 20, grid = 40, bar
     },
     dots: (points, size, fill, attrs = '') => `<path d="${points.map(([x, y]) => `M${n(x)} ${n(y)}h0`).join('')}" stroke="${fill}" stroke-width="${n(size)}" stroke-linecap="round" fill="none"${attrs && ` ${attrs}`}/>`,
     ball: (r) => `<circle r="${r}" fill="url(#ball)"${theme === 'light' ? ' stroke="#000" stroke-opacity=".55" stroke-width="1"' : ''}/>`,
-    corners(x, y, w, h, size = 9) {
-      const s = size
-      return `<path d="M${x} ${y + s}v${-s}h${s}M${x + w - s} ${y}h${s}v${s}M${x + w} ${y + h - s}v${s}h${-s}M${x + s} ${y + h}h${-s}v${-s}" fill="none" stroke="${colors.rail}" stroke-width="1.5"/>`
-    },
     render() {
       const defs = [...used].map(([id, d]) => `<path id="${id}" d="${d}"/>`).join('')
       const surface = bare
