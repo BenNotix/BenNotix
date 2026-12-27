@@ -203,6 +203,6 @@ export function project(theme, { name, logo }) {
     const data = readFileSync(new URL(`./logos/${file}.png`, import.meta.url)).toString('base64')
     s.add(`<clipPath id="logo"><rect x="32" y="22" width="56" height="56" rx="13"/></clipPath><image x="32" y="22" width="56" height="56"${logo === 'bitfocus' ? '' : ' clip-path="url(#logo)"'} href="data:image/png;base64,${data}"/>`)
   }
-  s.text('pixel', name, 60, 108, 14, { anchor: 'middle' })
+  s.text('pixel', name, 60, 107, 17, { anchor: 'middle' })
   return s.render()
 }
