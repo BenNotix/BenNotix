@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { cells, n, sheet } from './draw.mjs'
 import { profile } from './profile.mjs'
 
@@ -169,41 +170,6 @@ export function group(theme, small) {
   return s.render()
 }
 
-export function nodes(theme, small, data) {
-  const width = small ? 400 : 880
-  const pad = small ? 24 : 40
-  const total = data.nodes.reduce((sum, node) => sum + node.downloads, 0)
-  const head = small ? 148 : 128
-  const row = small ? 56 : 42
-  const height = head + data.nodes.length * row + (small ? 12 : 20)
-  const s = sheet({ width, height, theme, label: `${data.nodes.length} n8n community nodes, ${number.format(total)} npm downloads in the last 30 days. ${data.nodes.map((node) => `${node.label} ${number.format(node.downloads)}`).join(', ')}.` })
-  const c = s.colors
-  const end = heading(s, `${data.nodes.length} nodes for n8n.`, pad, small ? 58 : 74, small ? 34 : 40, width - pad * 2)
-  if (small) s.wrap('pixel', `${number.format(total)} npm downloads in the last 30 days`, 15, width - pad * 2).forEach((line, i) => s.text('pixel', line, pad, end + 30 + i * 21, 15, { fill: c.soft }))
-  else {
-    s.text('pixel', `${number.format(total)} npm downloads`, width - pad, 54, 16, { fill: c.accent, anchor: 'end' })
-    s.text('pixel', 'in the last 30 days', width - pad, 76, 15, { fill: c.soft, anchor: 'end' })
-  }
-  const max = Math.max(1, ...data.nodes.map((node) => node.downloads))
-  s.add(`<rect x="${pad - 10}" y="${head - 12}" width="${width - pad * 2 + 20}" height="${data.nodes.length * row + 8}" fill="${c.bg}"/>`)
-  const left = small ? pad : 262
-  const count = small ? 32 : 40
-  const pitch = 11
-  s.css('.d{animation:d 9s ease-in-out infinite}@keyframes d{0%,16%,100%{opacity:1}7%{opacity:.25}}')
-  data.nodes.forEach((node, i) => {
-    const y = head + i * row
-    const cy = small ? y + 27 : y + 9
-    const lit = Math.max(1, Math.round((node.downloads / max) * count))
-    s.text('pixel', node.label, pad, y + (small ? 12 : 15), 16)
-    s.text('pixel', number.format(node.downloads), width - pad - (small ? 0 : 74), y + (small ? 12 : 15), 16, { anchor: 'end' })
-    if (!small) s.text('pixel', node.version, width - pad, y + 15, 14, { fill: c.soft, anchor: 'end' })
-    const spot = (k) => [left + 4 + k * pitch, cy]
-    if (lit < count) s.add(s.dots(Array.from({ length: count - lit }, (_, k) => spot(k + lit)), 3, c.off))
-    for (let k = 0; k < lit; k += 4) s.add(s.dots(Array.from({ length: Math.min(4, lit - k) }, (_, j) => spot(k + j)), 7.5, c.accent, `class="d" style="animation-delay:${n(k * 0.04 + i * 0.12)}s"`))
-  })
-  return s.render()
-}
-
 export function activity(theme, small, data) {
   const width = small ? 400 : 880
   const pad = small ? 24 : 40
@@ -252,36 +218,24 @@ export function activity(theme, small, data) {
   return s.render()
 }
 
-export function stack(theme, small) {
-  const width = small ? 400 : 880
-  const height = small ? 52 : 60
-  const s = sheet({ width, height, theme, radius: height / 2, grid: 30, label: `Tools I work with: ${profile.stack.join(', ')}.` })
-  const c = s.colors
-  const size = small ? 16 : 18
-  const gap = 46
-  const total = profile.stack.reduce((sum, name) => sum + s.measure('pixel', name, size) + gap, 0)
-  s.css(`.m{animation:m ${Math.round(total / 38)}s linear infinite}@keyframes m{to{transform:translateX(${-n(total)}px)}}`)
-  s.add(`<clipPath id="clip"><rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="${height / 2 - 1}"/></clipPath><g clip-path="url(#clip)"><g class="m">`)
-  let x = 28
-  while (x < total + width) {
-    for (const name of profile.stack) {
-      x += s.text('pixel', name, x, height / 2 + size * 0.35, size)
-      s.add(`<path d="M${n(x + gap / 2 - 5)} ${height / 2}h10m-5 -5v10" stroke="${c.rail}" stroke-width="1.5"/>`)
-      x += gap
-    }
-  }
-  s.add('</g></g>')
-  return s.render()
-}
+// A hat in dots: this project has no logo of its own.
+const HAT = ['........##.', '.......####', '....####.##', '...######..', '..########.', '..########.', '.#########.', '...........', '###########', '###########']
 
-export function button(theme, { label, primary }) {
-  const height = 52
-  const size = 18
-  const probe = sheet({ width: 1, height: 1, theme, label })
-  const width = Math.ceil(probe.measure('pixel', label, size)) + 52
-  const s = sheet({ width, height, theme, label: label.replace(' ↗', ''), bare: true })
+export function project(theme, { name, logo }) {
+  const s = sheet({ width: 120, height: 128, theme, label: name, bare: true })
   const c = s.colors
-  s.add(`<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="${height / 2 - 1}" fill="${primary ? c.blue : c.card}" stroke="${primary ? c.blue : c.ink}" stroke-width="1.5"/>`)
-  s.text('pixel', label, width / 2, height / 2 + size * 0.35, size, { anchor: 'middle', fill: primary ? c.onBlue : c.ink })
+  s.add(`<rect x=".75" y=".75" width="118.5" height="126.5" rx="16" fill="${c.bg}" stroke="${c.line}" stroke-width="1.5"/>`)
+  if (logo === 'n8n') s.add('<path transform="translate(24 15) scale(3)" fill="#ea4b71" d="M4.8 16.8c.45 0 .6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4H9c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6s.6-.15.6-.6V15c0-1.8.6-2.4 2.4-2.4h1.2c.45 0 .6-.15.6-.6s-.15-.6-.6-.6h-1.2c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H15c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H7.8c-1.8 0-2.4-.6-2.4-2.4V7.8c0-.45-.15-.6-.6-.6s-.6.15-.6.6V9c0 1.8-.6 2.4-2.4 2.4H.6c-.45 0-.6.15-.6.6s.15.6.6.6h1.2c1.8 0 2.4.6 2.4 2.4v1.2c0 .45.15.6.6.6"/>')
+  else if (logo === 'coolify') s.add('<g transform="translate(33 24) scale(.154)"><path fill="#452e72" d="M64 256v32H32v-32zm0 0V96h32v160ZM96 96V64h224V32h32v64Zm224 192h32v64H96v-32h224z"/><path fill="#864ffc" d="M64 256H0V64h64Zm0-192V0h256v64Zm0 192h256v64H64Z"/></g>')
+  else if (logo === 'hat') {
+    const dots = (test) => HAT.flatMap((row, y) => [...row].flatMap((cell, x) => (cell === '#' && test(x, y) ? [[34 + x * 5.2, 27 + y * 5.2]] : [])))
+    const white = (x, y) => y > 7 || (x > 7 && y < 3)
+    s.add(s.dots(dots((x, y) => !white(x, y)), 4.4, '#ff3b30'), s.dots(dots(white), 4.4, c.ink))
+  } else {
+    const file = logo === 'bitfocus' ? `bitfocus-${theme}` : logo
+    const data = readFileSync(new URL(`./logos/${file}.png`, import.meta.url)).toString('base64')
+    s.add(`<clipPath id="logo"><rect x="32" y="22" width="56" height="56" rx="13"/></clipPath><image x="32" y="22" width="56" height="56"${logo === 'bitfocus' ? '' : ' clip-path="url(#logo)"'} href="data:image/png;base64,${data}"/>`)
+  }
+  s.text('pixel', name, 60, 108, 14, { anchor: 'middle' })
   return s.render()
 }

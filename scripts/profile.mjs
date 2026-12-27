@@ -14,20 +14,12 @@ export const profile = {
     { name: 'Share Bien', role: 'Influence agency' },
     { name: 'Surmounted', role: 'Tech studio', active: true },
   ],
-  stack: ['TypeScript', 'React', 'Next.js', 'Payload', 'PostgreSQL', 'Supabase', 'three.js', 'n8n', 'MCP', 'Docker', 'Coolify', 'Cloudflare', 'GitHub Actions', 'Linux', 'Swift'],
-  buttons: [
-    { id: 'project', label: 'Start a project ↗', primary: true },
-    { id: 'group', label: 'Meet the group ↗' },
+  projects: [
+    { name: 'n8n', logo: 'n8n', url: 'https://github.com/n8n-io/n8n' },
+    { name: 'Bitfocus', logo: 'bitfocus', url: 'https://github.com/bitfocus/companion-module-streamlabs-desktop' },
+    { name: 'Coolify', logo: 'coolify', url: 'https://github.com/coollabsio/coolify' },
+    { name: 'Lyon Pocket', logo: 'lyon-pocket', url: 'https://github.com/solal3105/alerte-tcl' },
+    { name: 'Santa', logo: 'hat', url: 'https://github.com/ssmcb/santa' },
+    { name: 'Discord.fr', logo: 'discord-fr', url: 'https://github.com/discordfr/wiki' },
   ],
-  // Repositories named n8n-nodes-* are found on their own. This only sets a shorter text for the table.
-  owners: ['BenNotix', 'surmounted'],
-  nodes: {
-    'n8n-nodes-bifrost': ['Bifrost', 'Call the Bifrost LLM gateway from a workflow'],
-    'n8n-nodes-bipped': ['Bipped', 'Conversations, contacts, tickets and signed events from Bipped'],
-    'n8n-nodes-claude-refine': ['Claude API', 'Prompt caching, structured outputs, citations and batches'],
-    'n8n-nodes-frameio-v4': ['Frame.io V4', 'Projects, uploads, comments, shares and webhook triggers'],
-    'n8n-nodes-furious': ['Furious Squad', 'CRM, proposals, projects, time tracking and invoicing'],
-    'n8n-nodes-pitch': ['Pitch', 'Presentations from templates, sharing links and analytics'],
-    'n8n-nodes-synology-filestation': ['Synology File Station', 'Manage NAS files and start workflows when they change'],
-  },
 }
