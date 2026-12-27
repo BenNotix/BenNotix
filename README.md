@@ -1,22 +1,26 @@
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/hero-dark-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/hero-light-small.svg">
   <img src="assets/hero-light.svg" width="100%" alt="Ben. Builder at heart, operator by trade.">
 </picture>
+</p>
 
 I'm Ben, based in Lyon, France. I co-founded [Surmounted](https://surmounted.co), a tech studio where I'm CTO, and I'm COO of [the element](https://the-element.group), the creative group it belongs to. I build the tools, and I run operations for the teams that use them.
 
 ## The group
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/group-dark-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/group-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/group-light-small.svg">
   <img src="assets/group-light.svg" width="100%" alt="the element brings together Picture Element, Pep’s, Share Bien and Surmounted.">
 </picture>
+</p>
 
-- [Picture Element](https://pe.agency), creative agency and founding house of the group
+- [Picture Element](https://pe.agency), creative agency and parent house of the group
 - [Pep’s](https://peps.film), film production
 - [Share Bien](https://sharebien.com), influence agency
 - [Surmounted](https://surmounted.co), tech studio for business apps, websites, automations and AI agents
@@ -29,21 +33,25 @@ I'm Ben, based in Lyon, France. I co-founded [Surmounted](https://surmounted.co)
 - **Infrastructure**, with containers, CI/CD and self-hosted services
 - **[Bipped](https://docs.bipped.chat)**, customer messaging by Surmounted, with AI agents, tickets and help centers
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/stack-dark-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/stack-light-small.svg">
   <img src="assets/stack-light.svg" width="100%" alt="TypeScript, React, Next.js, Payload, PostgreSQL, Supabase, three.js, n8n, MCP, Docker, Coolify, Cloudflare, GitHub Actions, Linux and Swift.">
 </picture>
+</p>
 
 ## Open source
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/nodes-dark-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/nodes-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/nodes-light-small.svg">
   <img src="assets/nodes-light.svg" width="100%" alt="Monthly npm downloads of my n8n community nodes.">
 </picture>
+</p>
 
 <!-- nodes:start -->
 | Node | What it does | Version |
@@ -69,12 +77,14 @@ In other projects, I contributed to the [Streamlabs Desktop module](https://gith
 
 ## Activity
 
+<p>
 <picture>
   <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="assets/activity-dark-small.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
   <source media="(max-width: 600px)" srcset="assets/activity-light-small.svg">
   <img src="assets/activity-light.svg" width="100%" alt="My GitHub contributions over the last 12 months.">
 </picture>
+</p>
 
 Most of this work happens in private repositories. Latest public releases:
 
