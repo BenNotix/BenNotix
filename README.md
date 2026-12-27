@@ -24,20 +24,17 @@ I'm Ben, based in Lyon, France. I co-founded [Surmounted](https://surmounted.co)
 
 ## What I work on
 
-- Business apps and websites
-- Integrations and APIs
-- Automations and AI agents
-- Infrastructure and hosting
+Business apps and websites, integrations and APIs, automations and AI agents, infrastructure and hosting.
 
 ## Contributions
 
 <p>
-<a href="https://github.com/n8n-io/n8n"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-n8n-dark.svg"><img src="assets/project-n8n-light.svg" width="100" alt="n8n"></picture></a>
-<a href="https://github.com/bitfocus/companion-module-streamlabs-desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-bitfocus-dark.svg"><img src="assets/project-bitfocus-light.svg" width="100" alt="Bitfocus"></picture></a>
-<a href="https://github.com/coollabsio/coolify"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-coolify-dark.svg"><img src="assets/project-coolify-light.svg" width="100" alt="Coolify"></picture></a>
-<a href="https://github.com/solal3105/alerte-tcl"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-lyon-pocket-dark.svg"><img src="assets/project-lyon-pocket-light.svg" width="100" alt="Lyon Pocket"></picture></a>
-<a href="https://github.com/ssmcb/santa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-hat-dark.svg"><img src="assets/project-hat-light.svg" width="100" alt="Santa"></picture></a>
-<a href="https://github.com/discordfr/wiki"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-discord-fr-dark.svg"><img src="assets/project-discord-fr-light.svg" width="100" alt="Discord.fr"></picture></a>
+<a href="https://github.com/n8n-io/n8n"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-n8n-dark.svg"><img src="assets/project-n8n-light.svg" width="76" alt="n8n"></picture></a>
+<a href="https://github.com/bitfocus/companion-module-streamlabs-desktop"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-bitfocus-dark.svg"><img src="assets/project-bitfocus-light.svg" width="76" alt="Bitfocus"></picture></a>
+<a href="https://github.com/coollabsio/coolify"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-coolify-dark.svg"><img src="assets/project-coolify-light.svg" width="76" alt="Coolify"></picture></a>
+<a href="https://github.com/solal3105/alerte-tcl"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-lyon-pocket-dark.svg"><img src="assets/project-lyon-pocket-light.svg" width="76" alt="Lyon Pocket"></picture></a>
+<a href="https://github.com/ssmcb/santa"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-hat-dark.svg"><img src="assets/project-hat-light.svg" width="76" alt="Santa"></picture></a>
+<a href="https://github.com/discordfr/wiki"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/project-discord-fr-dark.svg"><img src="assets/project-discord-fr-light.svg" width="76" alt="Discord.fr"></picture></a>
 </p>
 
 ## Activity
