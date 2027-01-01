@@ -99,6 +99,6 @@
 <g class="g" style="animation-delay:2.5s"><path d="M822 45.6h0M822 56h0" stroke="#ebea7c" stroke-width="3.74" stroke-linecap="round" fill="none"/><path d="M822 66.4h0M822 76.8h0M822 87.2h0M822 97.6h0" stroke="#ebea7c" stroke-width="5.41" stroke-linecap="round" fill="none"/></g>
 <path d="M832.4 35.2h0" stroke="#333333" stroke-width="2.5" stroke-linecap="round" fill="none"/>
 <g class="g" style="animation-delay:2.55s"><path d="M832.4 66.4h0M832.4 97.6h0" stroke="#ebea7c" stroke-width="3.74" stroke-linecap="round" fill="none"/><path d="M832.4 56h0M832.4 87.2h0" stroke="#ebea7c" stroke-width="5.41" stroke-linecap="round" fill="none"/><path d="M832.4 45.6h0M832.4 76.8h0" stroke="#ebea7c" stroke-width="7.28" stroke-linecap="round" fill="none"/></g>
-<path d="M842.8 76.8h0" stroke="#333333" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+<path d="M842.8 76.8h0M842.8 87.2h0" stroke="#333333" stroke-width="2.5" stroke-linecap="round" fill="none"/>
 <g class="g" style="animation-delay:2.6s"><path d="M842.8 45.6h0M842.8 56h0" stroke="#ebea7c" stroke-width="3.74" stroke-linecap="round" fill="none"/><path d="M842.8 35.2h0M842.8 66.4h0" stroke="#ebea7c" stroke-width="5.41" stroke-linecap="round" fill="none"/></g>
 </svg>
